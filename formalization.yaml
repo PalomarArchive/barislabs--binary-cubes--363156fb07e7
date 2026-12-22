@@ -1,0 +1,105 @@
+version: "v0.4"
+project:
+  name: "Exact exceptions for sums of eight and nine binary cubes"
+  description: >-
+    Repeat a nonempty binary block beginning with 1 three times. Exactly 26,778
+    natural numbers are not sums of at most eight such numbers, the greatest
+    being 1,076,424. With at most nine terms, the exceptions number 4,921 and
+    end at 147,615. Both statements cover every natural number.
+  authors: ["Baris Ari"]
+  responsible_maintainers: ["Baris Ari"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11P05"]
+sources:
+  - title: "Sums of Palindromes: an Approach via Nested-Word Automata"
+    authors: ["Aayush Rajasekaran", "Jeffrey Shallit", "Tim Smith"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/~shallit/Papers/main3.pdf"
+    location: "Author manuscript of 30 June 2017, page 16, Conjecture 25 and Remark 26"
+    relationship: formalizes
+    note: >-
+      This earlier statement gives the nine-term threshold and count and
+      reports verification through 2^27. The eight-term case is an extension.
+  - title: "Waring's theorem for binary powers"
+    authors: ["Daniel M. Kane", "Carlo Sanna", "Jeffrey Shallit"]
+    type: paper
+    id: "https://doi.org/10.1007/s00493-019-3933-3"
+    location: "Combinatorica 39 (2019), 1335–1350. Conjecture 5.1 and Remark 5.2 in the revised manuscript."
+    relationship: formalizes
+    note: >-
+      This later account also gives the nine-term conjecture and reports
+      the same computational bound. Our argument supplies its own finite
+      certificates and a proof for the infinite tail.
+  - title: "Waring's theorem for binary powers, first preprint"
+    authors: ["Daniel M. Kane", "Carlo Sanna", "Jeffrey Shallit"]
+    type: paper
+    id: "https://arxiv.org/abs/1801.04483v1"
+    location: "Section 3.2, Conjecture 16 and Remark 17"
+    relationship: background
+    note: "Earlier numbering of the same question and the repeated-block coordinates."
+  - title: "The exact Waring order for repeated digit blocks"
+    type: paper
+    id: "https://hexagonmath.org/2612.06017v1"
+    relationship: background
+    note: "The eventual budget for binary cubes is seven. Neither exact count follows from that order alone."
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000086&version=1"
+    relationship: independent
+    note: "The earlier BarisLabs development treats eventual order. This project does not import its proof."
+status:
+  scope: >-
+    Exact total and greatest exception for each of the budgets eight and nine,
+    allowing repeated summands. No exact exceptional set is asserted for seven.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.2 Sol", "OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4.36.0 and its standard library, certificate generation and
+        independent arithmetic checks. Lean Doctor analysed saved build
+        diagnostics offline during conversion to the Lean module system.
+      cost:
+        wall_time: "Not tracked across sessions"
+        spend_usd: "Not tracked"
+        hardware: "Local machine and hosted model inference"
+      prompting_notes: >-
+        Establish both exact counts and maxima. Prove the tail for every
+        sufficiently large scale and verify the finite ranges inside Lean.
+  spend_usd: "Not tracked"
+  notes: >-
+    Baris Ari set the direction and verification goals through BarisLabs.
+    Codex agents researched the literature, developed the arguments,
+    produced the certificates, formalised the proofs, prepared this port
+    and wrote the documentation. Separate agents reviewed the work.
+fidelity:
+  divergences: >-
+    Kane, Sanna and Shallit admit zero. Omitting zero terms gives the at-most convention
+    used here. Conversely a shorter sum can be padded with zeros. Zero itself
+    is represented by the empty sum. No earlier computation is assumed.
+review:
+  status: "Internal AI review"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Separate GPT-6.3 Astra review of the work included arithmetic checks
+    of the certificates and both finite lists.
+alignment:
+  namespace: Cubes
+  statements:
+    - source: "Eight-term extension"
+      lean: Cubes.eight
+      module: Cubes
+      status: proved
+      note: "26,778 exceptions, greatest 1,076,424."
+    - source: "Rajasekaran, Shallit and Smith, Conjecture 25, and Kane, Sanna and Shallit, Conjecture 5.1"
+      lean: Cubes.nine
+      module: Cubes
+      status: proved
+      note: "4,921 exceptions, greatest 147,615."
